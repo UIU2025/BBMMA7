@@ -1,0 +1,70 @@
+controllers:
+  ascend_ex:
+    controller_type: market_making
+    strategy_name: custom_bollinger
+    connector_name: ascend_ex
+    trading_pair: BTC-USDT
+    
+    # Bollinger Bands parameters
+    bb_length: 20
+    bb_std_dev: 2.0
+    ma7_length: 7
+    
+    # Trading parameters
+    order_amount: 0.001  # Amount in BTC
+    leverage: 2
+    
+    # Triple barrier configuration (risk management)
+    stop_loss: 0.02      # 2% stop loss
+    take_profit: 0.03    # 3% take profit  
+    time_limit: 3600     # 1 hour time limit
+    
+    # Optional: Order execution parameters
+    executor_refresh_time: 30
+    cooldown_time: 15
+    
+    # Optional: Position management
+    position_mode: ONEWAY
+    
+    # Optional: Trading filters
+    min_spread: 0.001
+    max_order_age: 300
+
+# Exchange configuration (uses your existing credentials)
+connectors:
+  ascend_ex:
+    ascend_ex:
+      # Your API credentials will be loaded automatically from your existing setup
+      # No need to specify them here
+      
+      # Exchange settings
+      testnet: false      # Set to true for testnet
+      leverage: 2
+      position_mode: ONEWAY
+      
+      # Optional: Additional exchange settings
+      order_book_depth: 20
+      trade_update_timeout: 30
+
+# Strategy metadata for Dashboard
+strategy_name: "Custom Bollinger Bands"
+description: "Bollinger Bands strategy with custom buy/sell conditions"
+version: "1.0.0"
+
+# Performance and logging
+log_level: INFO
+log_file: custom_bollinger.log
+
+# Risk management
+risk_management:
+  max_position_size: 0.01    # Max position in BTC
+  daily_loss_limit: 0.05     # 5% daily loss limit
+  max_orders_per_hour: 100
+  emergency_stop: false
+
+# Backtesting settings (optional)
+backtesting:
+  enabled: false
+  start_date: "2024-01-01"
+  end_date: "2024-12-31"
+  initial_balance: 1000     # In USDT
